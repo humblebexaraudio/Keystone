@@ -1,0 +1,10 @@
+Keystone is installed.
+
+1. Open your DAW and rescan plug-ins if it doesn't find Keystone on its own.
+   (Ableton Live: Settings > Plug-Ins > Rescan. FL Studio: Options > Manage plugins > Find plugins.)
+2. Insert Keystone LAST on your master bus. It's listed under Humble Bexar Audio.
+3. Choose an Era, Genre and Style. Then press MATCH, play the loudest part of the
+   song for 10-20 seconds and press MATCH again.
+
+The User Guide is in the Start menu under Humble Bexar Audio > Keystone.
+Inside the plug-in, click "? INSTRUCTIONS" for a quick reminder.

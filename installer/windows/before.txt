@@ -1,0 +1,15 @@
+KEYSTONE MASTERING SUITE  -  Humble Bexar Audio
+
+Keystone is a mastering plug-in: choose an Era, a Genre and a Style, shape
+the tone with a 7-band EQ, set the stereo spread while watching the
+vectorscope and phase LEDs, and hit your loudness target with a true-peak
+limiter.
+
+Before you install:
+  - Close your DAW (Ableton Live, Cubase, Reaper, Studio One, FL Studio...).
+  - Requires Windows 10 or 11, 64-bit.
+
+What gets installed:
+  - VST3 plug-in:  C:\Program Files\Common Files\VST3\Keystone.vst3
+  - User Guide and the standalone app:  C:\Program Files\Humble Bexar Audio\Keystone
+  - Start menu shortcuts and an uninstaller.
