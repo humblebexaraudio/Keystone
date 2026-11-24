@@ -1,8 +1,9 @@
 cmake_minimum_required(VERSION 3.22)
 
 # Keystone mastering suite by Humble Bexar Audio
-# Universal (Apple Silicon + Intel) on macOS. Targets macOS 12 Monterey, so it runs on 12.7.x and every later version.
-set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Oldest macOS version to run on")
+# Universal (Apple Silicon + Intel) on macOS. 10.13 High Sierra is the oldest macOS that current Xcode can build for,
+# so the plug-in runs on 2017-era Macs and everything newer.
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Oldest macOS version to run on")
 if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
     set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "" FORCE)
     set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "" FORCE)

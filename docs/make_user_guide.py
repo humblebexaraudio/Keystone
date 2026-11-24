@@ -217,7 +217,7 @@ def build():
             "and standalone app for Windows, and an AUv3 plug-in with its host app for iPhone and iPad.", body),
           P("System requirements", h2),
           table([["Platform", "Requirement", "Formats"],
-                 ["macOS", "12.7.x Monterey or later (13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe). Apple Silicon and Intel (universal).", "AU, VST3, standalone"],
+                 ["macOS", "10.13 High Sierra or later (Mojave, Catalina, Big Sur, Monterey, Ventura, Sonoma, Sequoia, Tahoe). Apple Silicon and Intel (universal).", "AU, VST3, standalone"],
                  ["Windows", "Windows 10 or 11, 64-bit.", "VST3, standalone"],
                  ["iPhone / iPad", "iOS / iPadOS 12 or later.", "AUv3 (GarageBand, Logic Pro for iPad, AUM, Cubasis...)"]],
                 [1.1 * inch, 3.0 * inch, W - 4.1 * inch]),
@@ -232,8 +232,9 @@ def build():
                   "Double-click <b>Keystone-%s-macOS.pkg</b> and follow the steps. To choose what gets installed, "
                   "click <b>Customize</b> on the Installation Type page." % VERSION,
                   "If macOS says the installer can't be opened because it's from an unidentified developer, "
-                  "Control-click the file and choose <b>Open</b>, or go to <b>System Settings > Privacy &amp; "
-                  "Security</b> and click <b>Open Anyway</b>. (Signed and notarized installers open without this warning.)",
+                  "Control-click the file and choose <b>Open</b>. Or click <b>Open Anyway</b> in <b>System Settings > "
+                  "Privacy &amp; Security</b> (macOS 13 Ventura and later) or <b>System Preferences > Security &amp; "
+                  "Privacy > General</b> (macOS 10.13 to 12). Signed and notarized installers open without this warning.",
                   "Open your DAW. In Logic Pro, Keystone is under <b>Audio FX > Audio Units > Humble Bexar Audio > "
                   "Keystone</b>. In Ableton Live, Cubase, Reaper, Studio One, FL Studio or Bitwig, look under "
                   "Humble Bexar Audio in the plug-in browser."]),
@@ -497,11 +498,13 @@ def build():
     s += [P("11. Troubleshooting", h1),
           table([["Problem", "What to do"],
                  ["Keystone doesn't appear in my DAW",
-                  "Rescan plug-ins. In Logic Pro: Logic Pro > Settings > Plug-in Manager, select Keystone and click "
-                  "Reset &amp; Rescan Selection. Check that the plug-in is in the folder listed in chapter 2."],
+                  "Rescan plug-ins. In Logic Pro: Logic Pro > Settings (Preferences in older versions) > Plug-in Manager, "
+                  "select Keystone and click Reset &amp; Rescan Selection. Check that the plug-in is in the folder listed in chapter 2."],
                  ["macOS says the installer or plug-in can't be opened",
-                  "The installer isn't signed. Control-click it and choose Open, or go to System Settings > Privacy &amp; "
-                  "Security and click Open Anyway."],
+                  "The installer isn't signed. Control-click it and choose Open, or click Open Anyway in System Settings > "
+                  "Privacy &amp; Security (macOS 13 and later) or System Preferences > Security &amp; Privacy > General (10.13 to 12)."],
+                 ["The installer says it can't be installed on this computer",
+                  "Keystone needs macOS 10.13 High Sierra or later. Check your version in Apple menu > About This Mac."],
                  ["Windows SmartScreen blocks the installer", "Click More info > Run anyway."],
                  ["It gets quieter, or doesn't get louder, after MATCH",
                   "MATCH was probably run on a quiet section or stopped too soon. Press MATCH again on the loudest part "
@@ -539,7 +542,7 @@ def build():
           P("13. Specifications", h1),
           table([["Item", "Value"],
                  ["Formats", "AU, VST3, standalone (macOS); VST3, standalone (Windows); AUv3 (iOS / iPadOS)"],
-                 ["Systems", "macOS 12.7.x or later (universal), Windows 10/11 64-bit, iOS / iPadOS 12 or later"],
+                 ["Systems", "macOS 10.13 High Sierra or later (universal), Windows 10/11 64-bit, iOS / iPadOS 12 or later"],
                  ["Channels", "Stereo or mono"],
                  ["Sample rates", "22.05 to 192 kHz"],
                  ["Latency", "1.5 ms lookahead + 12 samples (84 samples at 48 kHz), reported to the host"],

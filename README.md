@@ -101,7 +101,7 @@ cmake --build build --config Release
 
 The build copies the plug-in to `~/Library/Audio/Plug-Ins/Components/Keystone.component` (AU) and `~/Library/Audio/Plug-Ins/VST3/Keystone.vst3`. The standalone app is in `build/Keystone_artefacts/Release/Standalone/`.
 
-The binary is universal (Apple Silicon + Intel) and runs on **macOS 12.7.x (Monterey) or later**, including macOS 13, 14, 15 and 26. (The deployment target is 12.0, so earlier Monterey updates work too; the installer refuses anything older than Monterey.)
+The binary is universal (Apple Silicon + Intel) and runs on **macOS 10.13 High Sierra or later** (High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura, Sonoma, Sequoia and Tahoe). 10.13 is the oldest macOS that current Xcode can build for; the GitHub build checks the finished plug-in for it. The installer also opens on 10.13: it doesn't declare host architectures, because older versions of macOS Installer refuse packages that list Apple Silicon.
 
 **Windows:** the same project builds the VST3 and standalone app with Visual Studio 2022 (`cmake -B build` then `cmake --build build --config Release`). AU is skipped automatically. To pick formats: `-DKEYSTONE_FORMATS="VST3;Standalone"`.
 

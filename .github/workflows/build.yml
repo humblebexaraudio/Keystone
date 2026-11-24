@@ -50,10 +50,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: Keystone-User-Guide, path: docs }
-      - name: Build (universal, macOS 12.7.x and later)
+      - name: Build (universal, macOS 10.13 and later)
         run: |
           cmake -B build -G Xcode
           cmake --build build --config Release -- -quiet
+      - name: Check the oldest macOS the plug-in runs on
+        run: |
+          BIN="build/Keystone_artefacts/Release/AU/Keystone.component/Contents/MacOS/Keystone"
+          lipo -archs "$BIN"
+          otool -l "$BIN" | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | grep -E "minos|version" | sort -u
+          MIN=$(otool -l -arch x86_64 "$BIN" | awk '/LC_BUILD_VERSION/{b=1} /LC_VERSION_MIN_MACOSX/{b=1} b&&/minos|version/{print $2; exit}')
+          echo "Intel slice needs macOS $MIN"
+          [ "$MIN" = "10.13" ] || { echo "Expected 10.13"; exit 1; }
       - name: Validate the Audio Unit
         run: |
           killall -9 AudioComponentRegistrar || true
