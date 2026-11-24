@@ -13,7 +13,7 @@
 # and no GNU-only options (sed -i is avoided).
 set -eu
 
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.1.0}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="${BUILD_DIR:-$ROOT/build}/Keystone_artefacts/Release"
 OUT="$ROOT/dist"

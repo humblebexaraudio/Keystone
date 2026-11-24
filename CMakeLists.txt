@@ -11,7 +11,7 @@ else()
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
 endif()
 
-project(Keystone VERSION 1.0.0 LANGUAGES C CXX)
+project(Keystone VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -89,6 +89,13 @@ if(KEYSTONE_MINIMAL_X11)
     target_compile_definitions(Keystone PUBLIC
         JUCE_USE_XRANDR=0 JUCE_USE_XINERAMA=0 JUCE_USE_XCURSOR=0 JUCE_USE_XRENDER=0 JUCE_ALSA=0)
 endif()
+
+# Humble Bexar bear head logo for the faceplate label (Source/BexarLogo.h)
+juce_add_binary_data(KeystoneBexarLogoData HEADER_NAME BexarLogoData.h NAMESPACE BexarLogoData SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/Resources/logo/humble-bexar-bear-head.png
+    ${CMAKE_CURRENT_SOURCE_DIR}/Resources/logo/humble-bexar-bear-head-cream.png)
+set_target_properties(KeystoneBexarLogoData PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(Keystone PRIVATE KeystoneBexarLogoData)
 
 target_link_libraries(Keystone
     PRIVATE

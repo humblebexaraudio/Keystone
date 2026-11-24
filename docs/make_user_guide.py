@@ -19,8 +19,11 @@ from reportlab.platypus.tableofcontents import TableOfContents
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "images")
+
+# Humble Bexar bear head icon, centred at the top of the cover page (Humble-Bexar-Logo-Options.md)
+BEAR_ICON = os.path.join(os.path.dirname(HERE), "Resources", "logo", "humble-bexar-bear-head-icon.png")
 OUT = os.path.join(HERE, "Keystone User Guide.pdf")
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 INK = colors.HexColor("#1b1d21")
 AMBER = colors.HexColor("#c8781a")
@@ -80,6 +83,8 @@ class Doc(BaseDocTemplate):
         w, h = letter
         c.saveState()
         c.setFillColor(colors.HexColor("#202429")); c.rect(0, 0, w, h, stroke=0, fill=1)
+        icon = 1.2 * inch
+        c.drawImage(BEAR_ICON, (w - icon) / 2, h - 0.45 * inch - icon, icon, icon, mask="auto")
         c.setFillColor(AMBER); c.rect(0, h * 0.58, w, 0.06 * inch, stroke=0, fill=1)
         c.setFillColor(colors.white)
         c.setFont("Helvetica-Bold", 46); c.drawString(0.8 * inch, h * 0.66, "KEYSTONE")

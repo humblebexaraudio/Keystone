@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "BexarLogo.h"
 
 #if defined(__GNUC__)
  #pragma GCC diagnostic ignored "-Wfloat-equal" // change detection compares exact parameter values
@@ -1163,6 +1164,12 @@ void Faceplate::paint (juce::Graphics& g)
         g.setColour (pal.engrave.withAlpha (0.6f)); g.strokePath (ks, juce::PathStrokeType (2.2f), juce::AffineTransform::translation (0, 1));
         g.setColour (pal.letter); g.strokePath (ks, juce::PathStrokeType (2.2f));
         g.drawLine (x + w * 0.5f, y + 6, x + w * 0.5f, y + h - 6, 1.6f);
+    }
+    {
+        // [bear] HUMBLE BEXAR AUDIO: cream-outline bear on Gunmetal Blue and Polished Enamel Black
+        const bool darkFinish = shownFinish == Finish::GunmetalBlue || shownFinish == Finish::EnamelBlack;
+        bexar::drawBearBeforeLabel (g, "HUMBLE BEXAR AUDIO", ui::font (18.0f, true, 0.26f), { 860, 20, 492, 26 },
+                                    juce::Justification::centredRight, darkFinish);
     }
     drawLabel (g, "HUMBLE BEXAR AUDIO", { 860, 20, 492, 26 }, 18.0f, juce::Justification::centredRight, 0.26f);
 

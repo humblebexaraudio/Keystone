@@ -1,9 +1,9 @@
 ; Keystone mastering suite by Humble Bexar Audio - Windows installer (Inno Setup 6)
 ; After a Release build:   iscc installer\windows\Keystone.iss
-; Output:                  dist\Keystone-1.0.0-Windows-Setup.exe
+; Output:                  dist\Keystone-1.1.0-Windows-Setup.exe
 
 #define AppName "Keystone"
-#define AppVersion "1.0.0"
+#define AppVersion "1.1.0"
 #define Company "Humble Bexar Audio"
 #define BuildDir "..\..\build\Keystone_artefacts\Release"
 
