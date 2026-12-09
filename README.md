@@ -74,6 +74,8 @@ Choose a finish with the small round **FINISH** swatches at the **bottom left of
 | **Polished Enamel Cream** | **Polished Enamel Black** |
 | ![](docs/images/enamel-cream.png) | ![](docs/images/enamel-black.png) |
 
+The **HUMBLE BEXAR AUDIO** label at the top right starts with the Humble Bexar bear head (`Source/BexarLogo.h`, images in `Resources/logo`). It follows the finish: the cream-outline bear on Gunmetal Blue and Polished Enamel Black, the black-filled bear on the other six. The user guide shows the label on every finish (`docs/images/label-*.png`, cropped from 2× renders) and has the bear head icon centred at the top of its cover.
+
 The finish is saved with the session (as a number: new finishes are only ever appended, so old sessions keep theirs), and the last one picked becomes the default for new instances (`~/Library/Application Support/Humble Bexar Audio/Keystone.settings`, or `%APPDATA%\Humble Bexar Audio\Keystone.settings` on Windows).
 
 The plate texture is written pixel by pixel into a platform-independent software image, and the screenshot tool checks that each finish's plate colour matches its swatch, so the faceplate looks the same on macOS, iOS, Windows and Linux.

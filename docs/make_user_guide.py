@@ -267,8 +267,8 @@ def build():
             "<b>Keystone_AUv3</b> targets, and run it on your device."),
           *steps(["Open the Keystone app once after installing. This registers the plug-in with iOS.",
                   "In GarageBand, Logic Pro for iPad, AUM, Cubasis or any AUv3 host, add an effect on the master or "
-                  "stereo output: <b>Audio Units > Humble Bexar Audio > Keystone</b>.",
-                  "Keystone opens in landscape. Pinch or drag the corner (where the host allows) to resize it."]),
+                  "stereo output: <b>Audio Units > Humble Bexar Audio > Keystone</b>. It opens in landscape; resize it "
+                  "where the host allows."]),
           PageBreak()]
 
     # 3 ---------------------------------------------------------------
@@ -295,13 +295,15 @@ def build():
 
     # 4 ---------------------------------------------------------------
     s += [P("4. The faceplate", h1),
-          picture(annotated(), W * 0.76, "The Keystone faceplate (Silver finish). Numbers refer to the list below."),
+          picture(annotated(), W * 0.62, "The Keystone faceplate (Silver finish). Numbers refer to the list below."),
           table([["#", "Item", "#", "Item"]] + [
               [str(CALLOUTS[i][0]), CALLOUTS[i][3], str(CALLOUTS[i + 9][0]), CALLOUTS[i + 9][3]] for i in range(9)],
               [0.3 * inch, W / 2 - 0.3 * inch, 0.3 * inch, W / 2 - 0.3 * inch], zebra=True),
           Spacer(1, 6),
           P("Working with the controls", h2),
-          *bullets(["<b>Knobs:</b> drag up or down. Double-click resets to the default. Click the amber number under "
+          *bullets(["<b>Brand label:</b> the Humble Bexar bear head and HUMBLE BEXAR AUDIO sit at the top right. "
+                    "The bear follows the finish (see chapter 9).",
+                    "<b>Knobs:</b> drag up or down. Double-click resets to the default. Click the amber number under "
                     "a knob to type a value (for frequencies you can type <i>2.5k</i>).",
                     "<b>EQ screen:</b> drag a numbered dot to change that band's frequency and gain. Scroll over a "
                     "dot to change its Q. Double-click a dot to reset its gain.",
@@ -478,6 +480,30 @@ def build():
                               ("ALIGN", (0, 0), (-1, -1), "CENTER")]))
     s += [P("The eight finishes", h2), grid, PageBreak()]
 
+    # the brand label: bear head + HUMBLE BEXAR AUDIO, by finish
+    label_rows = [["Finish", "Bear head", "How the label looks"]]
+    bear_for = {"gunmetal-blue": "Cream outline", "enamel-black": "Cream outline"}
+    for key, name in names:
+        label_rows.append([name, bear_for.get(key, "Black-filled, cream outline"),
+                           Image(os.path.join(IMG, "label-%s.png" % key), width=3.4 * inch, height=3.4 * inch * 68 / 720)])
+    lt = Table([[Paragraph(str(c), cellb if r == 0 or ci == 0 else cell) if not isinstance(c, Image) else c
+                 for ci, c in enumerate(row)] for r, row in enumerate(label_rows)],
+               colWidths=[1.55 * inch, 1.45 * inch, W - 3.0 * inch], repeatRows=1)
+    lt.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), STEEL),
+                            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                            ("LINEBELOW", (0, 0), (-1, -1), 0.4, RULE),
+                            ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
+    lt._cellvalues[0] = [Paragraph(t, ParagraphStyle("hdrl", parent=cellb, textColor=colors.white)) for t in label_rows[0]]
+    s += [P("The Humble Bexar Audio label", h2),
+          P("The <b>HUMBLE BEXAR AUDIO</b> label at the top right of every finish starts with the Humble Bexar bear "
+            "head. The bear changes with the finish: on the two dark finishes, Gunmetal Blue and Polished Enamel "
+            "Black, it is drawn as a cream outline so it stands out; on the other six it is the black-filled bear "
+            "with cream linework. The logo is part of the plug-in, so it looks the same in every DAW and on every "
+            "computer, and it switches the moment you pick another finish."),
+          lt,
+          PageBreak()]
+
     # 10 --------------------------------------------------------------
     s += [P("10. Starting settings", h1),
           P("These are starting points, not rules. Set them, press MATCH, then listen and adjust."),
@@ -544,6 +570,7 @@ def build():
                     "Optional: delete <i>%APPDATA%\\Humble Bexar Audio\\Keystone.settings</i>."]),
           P("iPhone and iPad", h2),
           P("Touch and hold the Keystone app icon and choose <b>Remove App > Delete App</b>. The AUv3 plug-in is removed with it."),
+          PageBreak(),
           P("13. Specifications", h1),
           table([["Item", "Value"],
                  ["Formats", "AU, VST3, standalone (macOS); VST3, standalone (Windows); AUv3 (iOS / iPadOS)"],
